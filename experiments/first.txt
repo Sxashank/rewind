@@ -1,0 +1,22 @@
+
+MISTAKES NEAR THE END
+300 runs, 77 failed, 55 with one clearly decisive step. All replays exact: True. Average 7.2 steps.
+Guess the last step:         0.0% (0 to 0)
+Guess the harmful action:   89.1% (80 to 96)
+  2 futures per step:  shared luck  81.8% (76 to 88)   separate luck  57.8% (52 to 63)   error 0.0362 against 0.1016
+  4 futures per step:  shared luck  90.5% (85 to 95)   separate luck  84.0% (79 to 89)   error 0.0196 against 0.0485
+  8 futures per step:  shared luck  94.5% (90 to 99)   separate luck  93.5% (89 to 97)   error 0.0102 against 0.0247
+ 16 futures per step:  shared luck  94.9% (91 to 99)   separate luck  95.6% (92 to 99)   error 0.0052 against 0.0141
+ 32 futures per step:  shared luck  96.0% (92 to 99)   separate luck  96.7% (93 to 99)   error 0.0028 against 0.0070
+Steps executed for 8 futures per step: forking 252, starting over 434
+
+MISTAKES NEAR THE START
+300 runs, 99 failed, 99 with one clearly decisive step. All replays exact: True. Average 7.4 steps.
+Guess the last step:         0.0% (0 to 0)
+Guess the harmful action:   11.1% (5 to 17)
+  2 futures per step:  shared luck  76.8% (73 to 81)   separate luck  61.2% (57 to 66)   error 0.0299 against 0.0610
+  4 futures per step:  shared luck  91.5% (88 to 94)   separate luck  75.6% (72 to 80)   error 0.0148 against 0.0315
+  8 futures per step:  shared luck  97.2% (96 to 98)   separate luck  87.5% (85 to 90)   error 0.0071 against 0.0160
+ 16 futures per step:  shared luck  99.2% (98 to 100)   separate luck  95.8% (94 to 97)   error 0.0037 against 0.0084
+ 32 futures per step:  shared luck 100.0% (100 to 100)   separate luck  99.6% (99 to 100)   error 0.0020 against 0.0041
+Steps executed for 8 futures per step: forking 257, starting over 449
