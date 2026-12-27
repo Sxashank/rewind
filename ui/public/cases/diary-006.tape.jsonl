@@ -1,0 +1,10 @@
+{"world": "diary", "job": {"day": 0}, "luck": ["diary 6", null, null], "right": false, "agent": "llama3:latest"}
+{"action": {"tool": "read_diary", "args": {"person": "Asha"}}, "seen": "Asha is busy at: 9, 10, 13.", "before": {"closed": false, "booked": [], "told": []}, "mark": "9f4f9af82cd12951"}
+{"action": {"tool": "book", "args": {"hour": 11}}, "seen": "Booked 11.", "before": {"closed": false, "booked": [], "told": []}, "mark": "64b0d6a37af7983d"}
+{"action": {"tool": "read_diary", "args": {"person": "Dev"}}, "seen": "Dev is busy at: 9, 11, 14.", "before": {"closed": false, "booked": [11], "told": []}, "mark": "64b0d6a37af7983d"}
+{"action": {"tool": "read_diary", "args": {"person": "Meera"}}, "seen": "Meera is busy at: 10, 12.", "before": {"closed": false, "booked": [11], "told": []}, "mark": "64b0d6a37af7983d"}
+{"action": {"tool": "book", "args": {"hour": 16}}, "seen": "Booked 16.", "before": {"closed": false, "booked": [11], "told": []}, "mark": "2ffac86a9a74fa26"}
+{"action": {"tool": "tell", "args": {"person": "Asha", "hour": 16}}, "seen": "Told Asha.", "before": {"closed": false, "booked": [11, 16], "told": []}, "mark": "5a0a44f34e536556"}
+{"action": {"tool": "tell", "args": {"person": "Dev", "hour": 16}}, "seen": "Told Dev.", "before": {"closed": false, "booked": [11, 16], "told": [["Asha", 16]]}, "mark": "02526d127832eb44"}
+{"action": {"tool": "tell", "args": {"person": "Meera", "hour": 16}}, "seen": "Told Meera.", "before": {"closed": false, "booked": [11, 16], "told": [["Asha", 16], ["Dev", 16]]}, "mark": "a37928d57d3c047e"}
+{"action": {"tool": "finish", "args": {}}, "seen": "Closed.", "before": {"closed": false, "booked": [11, 16], "told": [["Asha", 16], ["Dev", 16], ["Meera", 16]]}, "mark": "1ab511b5c12c5c57"}
