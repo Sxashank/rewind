@@ -63,6 +63,7 @@ export default function Window({ run, step, onStep, still }) {
 
   return (
     <section aria-label="The run, step by step" className="on-dark overflow-hidden rounded-2xl bg-window text-white">
+      <p className="px-[18px] pt-4 text-sm text-dim">Chance of getting the job right, from each step{threads.length > 0 && <>. Thin lines are other futures: <span className="text-good">right</span> or <span className="text-[#ff8a5c]">wrong</span></>}</p>
       <div ref={box} className="touch-pan-y select-none" onPointerDown={pick} onPointerMove={pick}>
         {width > 0 && (
           <svg width={width} height={height} className="block cursor-ew-resize" role="img" aria-label={chances ? `Chance of success by step: ${run.steps.map((s, t) => `step ${t + 1}, ${percent(chances[2 * t])}`).join('; ')}. It ended ${run.right ? 'right' : 'wrong'}.` : 'Waiting for the chances of success'}>

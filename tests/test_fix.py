@@ -31,6 +31,21 @@ class Fixes(unittest.TestCase):
         out = here(tape, {"none": SLOPPY, "placebo": SLOPPY, "rule": CAREFUL}, step, 30)
         self.assertGreater(out["right"]["rule"], out["right"]["none"])
 
+    def test_a_rule_is_saved_with_both_of_its_results(self):
+        class Teachable(Clerk):
+            def with_rule(self, rule):
+                return Teachable(person=0) if rule == "Check the name." else self
+
+        agent = Teachable(person=0.6, notice=0)
+        with tempfile.TemporaryDirectory() as shelf, mock.patch.object(case, "SHELF", shelf), mock.patch.object(lab, "by_name", lambda name: agent):
+            done = next(d for d in (lab.new_run("desk", 0, "x", luck=f"0000000{i}") for i in range(9)) if d["finding"]["verdict"] == "found")
+            lab.try_fix(done["id"], "Check the name.", 12, 24)
+            again = lab.try_fix(done["id"], "Check the name.", 12, 24)
+            self.assertEqual(len(again["fixes"]), 1)
+            self.assertEqual((again["fixes"][0]["here"]["runs"], again["fixes"][0]["everywhere"]["runs"]), (12, 24))
+            self.assertTrue(again["fixes"][0]["everywhere"]["works"])
+            self.assertTrue(case.index()[0]["fixed"])
+
     def test_an_agent_that_cannot_read_rules_says_so(self):
         with tempfile.TemporaryDirectory() as shelf, mock.patch.object(case, "SHELF", shelf):
             done = lab.new_run("desk", 0, "stand-in")

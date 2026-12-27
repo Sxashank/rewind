@@ -8,6 +8,7 @@ const NAMES = { none: 'No new rule', placebo: 'A rule that says nothing useful',
 /** Write a rule, and see whether it really helps. It has to beat a placebo, not just look better than before. */
 export default function Fix({ run, bench: { options, now, start } }) {
   const [rule, setRule] = useState('');
+  const [everywhere, setEverywhere] = useState(false);
   const canTry = options?.agents.includes(run.agent) && run.real;
   const working = busy(now);
   const why = !run.real ? 'This run used the stand-in agent, which can’t read rules. Open a run from a real model to try one.'
@@ -18,10 +19,14 @@ export default function Fix({ run, bench: { options, now, start } }) {
       <h2 id="fix" className="wide text-3xl font-bold">Fix it, and prove it</h2>
       <p className="mt-3 max-w-2xl text-soft">Give the agent one more rule. Rewind goes back to step {startAt(run) + 1} and tries it against no rule and against a placebo, all with the same luck.</p>
       {canTry ? (
-        <form className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" onSubmit={(e) => { e.preventDefault(); start('fix', { case: run.id, rule }); }}>
+        <form className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" onSubmit={(e) => { e.preventDefault(); start('fix', { case: run.id, rule, everywhere }); }}>
           <label className="sr-only" htmlFor="rule">The new rule</label>
-          <textarea id="rule" rows={2} maxLength={500} required value={rule} onChange={(e) => setRule(e.target.value)} placeholder="Check how many days ago it was delivered before you refund anything." className="rounded-xl border border-soft bg-white px-4 py-3 placeholder:text-soft" />
+          <textarea id="rule" rows={2} maxLength={500} required value={rule} onChange={(e) => setRule(e.target.value)} placeholder="One thing the agent should always check" className="rounded-xl border border-soft bg-white px-4 py-3 placeholder:text-soft" />
           <button disabled={working || !rule.trim()} className="self-start rounded-xl bg-ink px-6 py-3.5 font-bold text-white transition-colors hover:bg-window disabled:opacity-40">{now.stage === 'fixing' ? 'Testing…' : 'Test this rule'}</button>
+          <label className="flex items-start gap-3 leading-snug">
+            <input type="checkbox" checked={everywhere} onChange={(e) => setEverywhere(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-ink" />
+            <span>Also try it on 24 whole new jobs. This takes several minutes, but a rule that saves one run can break others.</span>
+          </label>
         </form>
       ) : <p className="mt-5 max-w-2xl rounded-xl bg-white px-5 py-4">{why}</p>}
       <div className="mt-8 grid gap-8">

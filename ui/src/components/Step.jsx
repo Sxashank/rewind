@@ -1,4 +1,4 @@
-import { actionName, percent, readable, toolName, values } from '../words.js';
+import { actionName, percent, readable, toolName } from '../words.js';
 import Tally from './Tally.jsx';
 
 /** One step up close: what the agent knew, what it did, and what it did in the other futures. */
@@ -13,7 +13,7 @@ export default function Step({ run, index }) {
         <h2 id="step" className="wide text-3xl font-bold">Step {index + 1}: {toolName(step.tool)}</h2>
         <dl className="mt-6 grid gap-5">
           <Said name={before ? 'It had just seen' : 'It was asked to'} text={before ? before.seen : run.task} />
-          <Said name="It did" text={values(step.args) ? actionName(step) : toolName(step.tool)} strong />
+          <Said name="It did" text={actionName(step, run)} strong />
           <Said name="It got back" text={step.seen} />
         </dl>
       </div>
@@ -24,7 +24,7 @@ export default function Step({ run, index }) {
           <ul className="mt-5 divide-y divide-line border-y border-line">
             {step.choices.slice(0, 5).map((c, i) => (
               <li key={i} className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 py-3.5">
-                <span className="font-semibold break-words">{actionName(c.action)}</span>
+                <span className="font-semibold break-words">{actionName(c.action, run)}</span>
                 <span className="text-sm whitespace-nowrap text-soft tabular-nums">{c.right} of {c.times} right</span>
                 <span className="col-span-2"><Tally right={c.right} of={c.times} /></span>
               </li>

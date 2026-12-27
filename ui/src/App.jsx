@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { busy, readCase, readRuns, useBench } from './api.js';
 import Fix from './components/Fix.jsx';
+import How from './components/How.jsx';
 import Proof from './components/Proof.jsx';
 import Recorder from './components/Recorder.jsx';
 import Runs from './components/Runs.jsx';
@@ -55,6 +56,7 @@ export default function App() {
           <Step run={shown} index={at} />
           {!live && shown.finding && !shown.right && <Fix key={shown.id} run={shown} bench={bench} />}
           {shown.proof && <Proof run={shown} />}
+          <How />
         </main>
       )}
       <footer className="mx-auto max-w-6xl px-5 pb-10 text-sm text-soft sm:px-8">

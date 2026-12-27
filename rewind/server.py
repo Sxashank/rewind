@@ -12,6 +12,7 @@ from .worlds import WORLDS
 
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ui", "dist")
 HOSTS = ("127.0.0.1", "localhost")
+FUTURES, JOBS = 12, 24   # how often a rule is tried from the failed step, and on whole new jobs
 
 
 class Bench:
@@ -63,7 +64,7 @@ def start(path, ask):
             return "This run worked, so there is nothing to fix."
         if saved["agent"] not in ready():
             return "Start Ollama first. The stand-in agent can't read rules."
-        work = (lab.try_fix, ask["case"], rule)
+        work = (lab.try_fix, ask["case"], rule, FUTURES, JOBS if ask.get("everywhere") is True else 0)
     else:
         return "Unknown request."
     return None if BENCH.start(*work) else "Something is already running."

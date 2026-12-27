@@ -5,8 +5,28 @@ const TOOLS = {
 };
 
 export const toolName = (tool) => TOOLS[tool] ?? tool.replaceAll('_', ' ');
-export const values = (args) => Object.values(args ?? {}).map((v) => (typeof v === 'object' ? JSON.stringify(v) : String(v))).join(', ');
-export const actionName = ({ tool, args }) => [toolName(tool), values(args)].filter(Boolean).join(': ');
+
+/** What the codes in a run stand for, learned from what the tools sent back: {"o21": "kettle"} or {"Asha Roy": "c2"}. */
+function codes(run) {
+  const known = {};
+  const isCode = (v) => /^[a-z]\d+$/.test(v);
+  for (const { seen } of run.steps) {
+    try {
+      for (const [k, v] of Object.entries(JSON.parse(seen))) {
+        if (isCode(k) && typeof v === 'string') known[k] = v;
+        else if (isCode(v)) known[v] = k;
+      }
+    } catch { /* plain words hold no codes */ }
+  }
+  return known;
+}
+
+export function actionName({ tool, args }, run) {
+  const known = codes(run);
+  const values = Object.values(args ?? {}).map((v) => (typeof v === 'object' ? JSON.stringify(v) : known[v] ? `${v} (${known[v]})` : String(v)));
+  return [toolName(tool), values.join(', ')].filter(Boolean).join(': ');
+}
+
 /** What a tool sent back, without the brackets and quotes that only a program needs. */
 export function readable(text) {
   try {
@@ -33,6 +53,12 @@ export function betterChoice(step) {
 /** The step where success was least certain. */
 export const closest = (f) => Math.floor(f.chances.indexOf(Math.min(...f.chances)) / 2);
 
+/** The job in a few words, for the line above the verdict. */
+export function job(task) {
+  const refund = task.match(/^Handle (.+?)'s refund request for their (\w+)/);
+  return refund ? `The job: refund ${refund[1]}’s ${refund[2]}` : 'The job: find a free hour for three people';
+}
+
 /** Where to look first: the step that lost it, the closest call if it worked, or the beginning if no step is to blame. */
 export function startAt({ right, finding, steps }) {
   if (!finding) return steps.length - 1;
@@ -57,8 +83,8 @@ export function verdict(run) {
   const title = `Step ${f.step + 1} lost it.`;
   if (f.who === 'tool') return { title, text: 'The agent chose well enough. What the tool sent back is what hurt.' };
   const better = betterChoice(step);
-  const did = `It chose “${actionName(step)}”.`;
-  return { title, text: better ? `${did} When it chose “${actionName(better.action)}”, it got the job right in ${better.right} of ${better.times} ${better.times === 1 ? 'try' : 'tries'}.` : did };
+  const did = `It chose “${actionName(step, run)}”.`;
+  return { title, text: better ? `${did} When it chose “${actionName(better.action, run)}”, it got the job right in ${better.right} of ${better.times} ${better.times === 1 ? 'try' : 'tries'}.` : did };
 }
 
 export const STAGES = {

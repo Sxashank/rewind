@@ -28,7 +28,7 @@ class Model:
         return read(self.ask(talk, int(luck.draw("words") * 2**31)))
 
     def ask(self, talk, seed):
-        options = {"temperature": self.heat, "seed": seed, "num_ctx": 4096, "num_predict": 120}
+        options = {"temperature": self.heat, "seed": seed, "num_ctx": 4096, "num_predict": 200}
         body = {"model": self.name, "messages": talk, "stream": False, "format": "json", "keep_alive": "30m", "options": options}
         req = urllib.request.Request(self.url + "/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=120) as r:

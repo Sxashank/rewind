@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { busy } from '../api.js';
-import { STAGES, verdict } from '../words.js';
+import { job, STAGES, verdict } from '../words.js';
 import Window from './Window.jsx';
 
 /** The orange body: what happened, in one line, above the window that shows the run itself. */
@@ -20,6 +20,7 @@ export default function Recorder({ run, live, now, step, onStep, error, children
           <AnimatePresence mode="popLayout" initial={false}>
             {run && (
               <motion.div key={live ? 'live' : run.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}>
+                {!live && <p className="mb-3 text-lg font-bold">{job(run.task)}</p>}
                 <h1 className="wide text-[clamp(2.4rem,7.2vw,5.4rem)] leading-[0.95] font-extrabold text-balance">{live ? `${STAGES[now.stage]}…` : words.title}</h1>
                 <p className="mt-4 max-w-2xl text-lg leading-snug font-medium">{live ? run.task : words.text}</p>
               </motion.div>
