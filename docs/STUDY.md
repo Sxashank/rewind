@@ -90,51 +90,69 @@ Checked on an agent whose slips have known chances, 360 runs of each kind, with 
 - When it said it was at least 90% sure, it was right 91%, 100% and 88% of the time. The 88% is a little below what it promises, though the range (80 to 95) includes 90.
 - Shared luck beats separate luck in all three, but the ranges overlap in two of them, so only "near the start" is a clear win.
 
+### Is it better than asking an AI?
+The usual shortcut is to let a model read the run and name the bad step. We gave Llama 3 the whole run, told it the result was wrong, and asked. Both were checked on 72 failures of the stand-in agent, where the cause can be measured.
+
+| | Right |
+|---|---|
+| AI judge | 44.4% (33 to 56) |
+| Rewind | **94.4%** (89 to 99) |
+
+Only Rewind was right 36 times, only the judge never. The judge did worst (16%) when the mistake came early and the damage showed late, which is the case that matters most. A stronger judge may do better. Also, the truth here is the biggest drop in the chance of success, which is what Rewind looks for and the judge was not told.
+
 ### On a real model
 Llama 3 8B on an RTX 4060 laptop, 79 runs.
 
 | | Refund desk | Diary |
 |---|---|---|
 | Jobs done right | 23 of 60 | 8 of 19 |
-| Runs that replay exactly | 54 of 60 | 15 of 19 |
+| Runs that replayed exactly | 54 of 60 | 15 of 19 |
+| Failures explained, in the order recorded | 14 | 6 |
+| One step to blame | 3 | 4 |
+| No step to blame, change the instructions | 11 | 0 |
+| Too close to call | 0 | 2 |
 
-**Replays are not always exact.** The first version checked 42 steps, found no difference, and that was too small a check. In 10 of 79 runs at least one step came out differently when asked again. Our guess, not yet tested, is that the model's saved memory is rebuilt slightly differently each time. The screen always shows how many steps matched.
+Those 20 took 4,382 decisions instead of 16,735. That is about a quarter, the same as on the stand-in agent. Over 90% of what the model was sent was still in its memory from the step before.
 
-**Only two of these failures have been explained so far**, the first two in the order they were recorded:
+### The whole loop: find, fix, prove
+In the diary jobs Rewind named a step 4 times, and all 4 were the same mistake: **booking an hour before every diary had been read**. That suggested a rule, which was written down and then tried on 48 whole new jobs.
 
-| Run | What Rewind said | Decisions |
-|---|---|---|
-| desk-001 | No single step. It got this job right in 0 of 12 futures, so the instructions need to change. | 107 instead of 610 |
-| desk-002 | Step 6, the refund, 96% sure. | 270 instead of 977 |
+| "Read the diaries of Asha, Dev and Meera, all three, before you book anything." | Right, of 48 | The rule fixed | The rule broke | By luck |
+|---|---|---|---|---|
+| No rule | 18 | 21 | 0 | 0.000001 |
+| Placebo | 25 | 15 | 1 | 0.0005 |
+| **The rule** | **39** | | | |
 
-**The first full loop, on desk-002.** Llama opened an order for a fan when the customer asked about a kettle, and step 6 was its last chance to notice. We tried two rules from that step, 12 futures each:
+### Three fixes that failed
+On the refund desk, Rewind mostly said that no single step was to blame. Three ideas were tried there, and none worked:
 
-| | Right |
-|---|---|
-| No rule | 5 of 12 |
-| Placebo | 0 of 12 |
-| "Check the delivery date, then whether it was opened" | 0 of 12 |
-| "Check that the item in the order is the one the customer asked about" | 7 of 12 |
+| Idea | No rule | Placebo | The idea |
+|---|---|---|---|
+| Check the delivery date, then whether it was opened | 18 | 21 | **12** |
+| Check that it is the right item | 18 | 21 | 16 |
+| Give a reason before each action | 19 | 21 | 17 |
 
-- The first rule sounded sensible and did harm. It ignored what the replays showed.
-- The second beat the placebo (7 fixed, 0 broken, 1.6% likely by luck) but not clearly no rule at all (4 fixed, 2 broken). Rewind calls it **not proven**, and so do we.
-- The placebo also did harm. For this model, any extra sentence can hurt, which is why comparing only with "before" can mislead.
+- The first took two of the three late orders from 0 of 8 right to 8 of 8, and broke orders that used to work. Tried only on those two, it would have looked perfect.
+- On one single run (desk-002) the second looked better than no rule, 7 of 12 against 5. Rewind called that not proven, and 48 new jobs agreed.
+- The placebo often did a little better than no rule. Without it, a useless sentence could pass for a fix.
+
+### Why don't all replays match?
+Between 10 and 12 of the 79 runs have a step that comes out differently when asked again. Our guess was that the model's saved memory is rebuilt differently each time. We tested it by asking the same step with that memory empty, freshly built, and repeated. **The guess was not supported:** none of the three brought the recorded answer back reliably (21, 15 and 20 of 48), while steps that had replayed kept doing so (47 or 48 of 48). So some steps are fragile and most are not, and we don't know why yet. The screen shows how many steps matched on every run.
 
 ### What this does not show
 - The desk and the diary are small worlds that I made up. Nothing here says how Rewind does on long tasks such as writing code.
-- Accuracy is known only for the stand-in agent. For the real model nobody knows the true answer, so we can only report what Rewind said and how sure it was.
-- Two explained failures are examples, not a result.
-- One model, one computer, one request at a time.
+- Accuracy is known only for the stand-in agent. For the real model nobody knows the true answer. The best evidence there is that acting on Rewind's answer worked.
+- That happened once, in one world, with one model.
+- The rule fixes a mistake that is easy to understand once you see it. A person reading a few of the runs might have found it too.
 - Failures with two nearly equal causes (45 of 262) are left out of the accuracy table, but not out of the "when it said it was sure" figures.
-- We have not compared against an AI judge yet, or tested on Who&When Pro.
+- Not tested on Who&When Pro yet.
 
 ## What to build next
 
 | Stage | Build | It works if |
 |---|---|---|
-| 2 | Explain the other 46 real failures and test rules on whole new jobs (`experiments/real_failures.py`, `experiments/fixes.py`) | A rule beats both rivals on 24 or more new jobs |
-| 3 | Compare with an AI judge on the same failures | We report cost and accuracy with ranges, even if we lose |
-| 4 | Find out why some replays differ, by saving the model's memory ourselves | Every tape replays exactly |
+| 3 | Try a stronger judge, told exactly what "lost" means | We report cost and accuracy with ranges, even if we lose |
+| 4 | Find what makes some steps fragile, by saving the model's memory ourselves | Every tape replays exactly |
 | 5 | A bigger world, such as fixing a bug in a small program | Runs of 30 steps or more can be explained in minutes |
 | 6 | Test on Who&When Pro | We beat naming the last step, by more than luck |
 

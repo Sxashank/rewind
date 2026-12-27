@@ -1,0 +1,9 @@
+12 of 79 tapes differ this time
+differed: 12 steps, 4 tries each way
+  cold    always the same answer in 10 of 12, same as recorded in 21 of 48
+  follow  always the same answer in 11 of 12, same as recorded in 15 of 48
+  again   always the same answer in 9 of 12, same as recorded in 20 of 48
+replayed: 12 steps, 4 tries each way
+  cold    always the same answer in 11 of 12, same as recorded in 47 of 48
+  follow  always the same answer in 12 of 12, same as recorded in 48 of 48
+  again   always the same answer in 11 of 12, same as recorded in 47 of 48

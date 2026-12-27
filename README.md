@@ -18,6 +18,14 @@ Open http://localhost:4300. It needs Python 3.10 or newer and Node. For a real m
 | `python -m rewind fix <case> "a new rule" --runs 36` | Test a rule from the step that failed, and on whole new jobs |
 | `python -m unittest` | Run the tests |
 
+## What it found
+
+- On 72 failures with a known cause, Rewind found the right step 94% of the time. Asking Llama 3 to read the run and pick a step got 44%.
+- On real runs of Llama 3, it traced 4 diary failures to one habit: booking before reading every diary. A rule against that took the model from **18 to 39 of 48 jobs right**, and beat a placebo.
+- Three other rules that sounded just as sensible failed the same test.
+
+Small worlds, one model, one laptop. The limits are in the [study guide](docs/STUDY.md).
+
 ## What makes it different
 
 - **It separates the agent from its tools.** Each step has two moments: the agent decides, and the tool answers. Either one can be to blame.

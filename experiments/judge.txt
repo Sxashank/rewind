@@ -1,0 +1,4 @@
+Slips near the end: 25 failures. AI judge  48.0% (28 to 68). Rewind  84.0% (68 to 96)
+Slips near the start: 25 failures. AI judge  16.0% (4 to 32). Rewind 100.0% (100 to 100)
+Tools that fail, and an agent that carries on: 22 failures. AI judge  72.7% (55 to 91). Rewind 100.0% (100 to 100)
+All 72: AI judge  44.4% (33 to 56). Rewind  94.4% (89 to 99). Only Rewind right 36 times, only the judge 0, by luck 2.9e-11

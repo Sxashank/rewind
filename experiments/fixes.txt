@@ -1,0 +1,70 @@
+1 {'none': 1, 'placebo': 1, 'dates': 0, 'item': 0}
+2 {'none': 1, 'placebo': 1, 'dates': 0, 'item': 0}
+3 {'none': 1, 'placebo': 1, 'dates': 0, 'item': 0}
+4 {'none': 1, 'placebo': 1, 'dates': 1, 'item': 0}
+5 {'none': 1, 'placebo': 1, 'dates': 1, 'item': 0}
+6 {'none': 1, 'placebo': 1, 'dates': 2, 'item': 0}
+7 {'none': 1, 'placebo': 1, 'dates': 2, 'item': 0}
+8 {'none': 1, 'placebo': 1, 'dates': 2, 'item': 0}
+9 {'none': 2, 'placebo': 2, 'dates': 2, 'item': 1}
+10 {'none': 3, 'placebo': 3, 'dates': 2, 'item': 2}
+11 {'none': 3, 'placebo': 3, 'dates': 2, 'item': 2}
+12 {'none': 3, 'placebo': 3, 'dates': 2, 'item': 2}
+13 {'none': 4, 'placebo': 4, 'dates': 2, 'item': 3}
+14 {'none': 4, 'placebo': 4, 'dates': 2, 'item': 3}
+15 {'none': 4, 'placebo': 4, 'dates': 2, 'item': 3}
+16 {'none': 4, 'placebo': 4, 'dates': 3, 'item': 4}
+17 {'none': 4, 'placebo': 5, 'dates': 3, 'item': 5}
+18 {'none': 4, 'placebo': 5, 'dates': 4, 'item': 5}
+19 {'none': 5, 'placebo': 5, 'dates': 4, 'item': 6}
+20 {'none': 6, 'placebo': 6, 'dates': 4, 'item': 6}
+21 {'none': 7, 'placebo': 7, 'dates': 4, 'item': 7}
+22 {'none': 8, 'placebo': 8, 'dates': 5, 'item': 8}
+23 {'none': 9, 'placebo': 9, 'dates': 5, 'item': 9}
+24 {'none': 9, 'placebo': 9, 'dates': 5, 'item': 9}
+25 {'none': 10, 'placebo': 10, 'dates': 5, 'item': 10}
+26 {'none': 10, 'placebo': 10, 'dates': 5, 'item': 10}
+27 {'none': 10, 'placebo': 10, 'dates': 5, 'item': 10}
+28 {'none': 10, 'placebo': 10, 'dates': 6, 'item': 10}
+29 {'none': 10, 'placebo': 11, 'dates': 6, 'item': 11}
+30 {'none': 10, 'placebo': 11, 'dates': 7, 'item': 11}
+31 {'none': 10, 'placebo': 11, 'dates': 7, 'item': 11}
+32 {'none': 11, 'placebo': 12, 'dates': 7, 'item': 11}
+33 {'none': 11, 'placebo': 13, 'dates': 7, 'item': 11}
+34 {'none': 12, 'placebo': 14, 'dates': 8, 'item': 12}
+35 {'none': 13, 'placebo': 15, 'dates': 8, 'item': 12}
+36 {'none': 13, 'placebo': 15, 'dates': 8, 'item': 12}
+37 {'none': 14, 'placebo': 16, 'dates': 8, 'item': 13}
+38 {'none': 14, 'placebo': 16, 'dates': 8, 'item': 13}
+39 {'none': 15, 'placebo': 16, 'dates': 9, 'item': 14}
+40 {'none': 15, 'placebo': 16, 'dates': 10, 'item': 14}
+41 {'none': 16, 'placebo': 17, 'dates': 10, 'item': 14}
+42 {'none': 16, 'placebo': 17, 'dates': 11, 'item': 14}
+43 {'none': 16, 'placebo': 17, 'dates': 11, 'item': 14}
+44 {'none': 16, 'placebo': 18, 'dates': 11, 'item': 14}
+45 {'none': 17, 'placebo': 19, 'dates': 11, 'item': 14}
+46 {'none': 18, 'placebo': 20, 'dates': 12, 'item': 15}
+47 {'none': 18, 'placebo': 21, 'dates': 12, 'item': 16}
+48 {'none': 18, 'placebo': 21, 'dates': 12, 'item': 16}
+
+dates: 12 of 48. Not proven.
+  against none (18 right): fixed 8, broke 14, by luck 0.2863
+  against placebo (21 right): fixed 9, broke 18, by luck 0.1221
+
+item: 16 of 48. Not proven.
+  against none (18 right): fixed 4, broke 6, by luck 0.7539
+  against placebo (21 right): fixed 3, broke 8, by luck 0.2266
+
+Right by job, out of 4
+  Asha Rao, kettle: {'none': 4, 'placebo': 4, 'dates': 0, 'item': 3}
+  Asha Rao, lamp: {'none': 0, 'placebo': 0, 'dates': 0, 'item': 0}
+  Asha Roy, kettle: {'none': 1, 'placebo': 0, 'dates': 1, 'item': 1}
+  Asha Roy, fan: {'none': 0, 'placebo': 0, 'dates': 4, 'item': 1}
+  Dev Iyer, lamp: {'none': 1, 'placebo': 3, 'dates': 0, 'item': 2}
+  Dev Iyer, kettle: {'none': 0, 'placebo': 0, 'dates': 4, 'item': 0}
+  Dev Iyengar, lamp: {'none': 1, 'placebo': 0, 'dates': 0, 'item': 1}
+  Dev Iyengar, fan: {'none': 2, 'placebo': 3, 'dates': 0, 'item': 0}
+  Meera Nair, fan: {'none': 3, 'placebo': 4, 'dates': 0, 'item': 2}
+  Meera Nair, lamp: {'none': 4, 'placebo': 4, 'dates': 3, 'item': 4}
+  Meera Nayar, fan: {'none': 2, 'placebo': 3, 'dates': 0, 'item': 2}
+  Meera Nayar, kettle: {'none': 0, 'placebo': 0, 'dates': 0, 'item': 0}
