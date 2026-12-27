@@ -47,7 +47,7 @@ def index():
         c = load(name)
         found = c.get("finding") or {}
         step = c["steps"][found["step"]]["tool"] if found else None
-        rows.append({k: c[k] for k in ("id", "world", "agent", "real", "task", "right")} | {"verdict": found.get("verdict"), "tool": step, "who": found.get("who"), "fixed": any(f["here"]["works"] or (f.get("everywhere") or {}).get("works") for f in c["fixes"])})
+        rows.append({k: c[k] for k in ("id", "world", "agent", "real", "task", "right")} | {"verdict": found.get("verdict"), "tool": step, "who": found.get("who"), "fixed": any((f["everywhere"] or [f["here"]])[-1]["works"] for f in c["fixes"])})
     with open(os.path.join(SHELF, "index.json"), "w", encoding="utf8") as f:
         json.dump(rows, f, separators=(",", ":"))
     return rows

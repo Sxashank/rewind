@@ -1,0 +1,107 @@
+1 {'none': 0, 'placebo': 0, 'rule': 0}
+2 {'none': 1, 'placebo': 1, 'rule': 1}
+3 {'none': 1, 'placebo': 2, 'rule': 2}
+4 {'none': 2, 'placebo': 3, 'rule': 3}
+5 {'none': 3, 'placebo': 4, 'rule': 4}
+6 {'none': 3, 'placebo': 4, 'rule': 5}
+7 {'none': 4, 'placebo': 5, 'rule': 6}
+8 {'none': 5, 'placebo': 6, 'rule': 7}
+9 {'none': 6, 'placebo': 7, 'rule': 8}
+10 {'none': 7, 'placebo': 8, 'rule': 9}
+11 {'none': 7, 'placebo': 9, 'rule': 10}
+12 {'none': 8, 'placebo': 9, 'rule': 11}
+13 {'none': 8, 'placebo': 10, 'rule': 12}
+14 {'none': 8, 'placebo': 11, 'rule': 13}
+15 {'none': 8, 'placebo': 11, 'rule': 14}
+16 {'none': 8, 'placebo': 12, 'rule': 15}
+17 {'none': 8, 'placebo': 12, 'rule': 16}
+18 {'none': 8, 'placebo': 12, 'rule': 17}
+19 {'none': 8, 'placebo': 12, 'rule': 17}
+20 {'none': 8, 'placebo': 13, 'rule': 18}
+21 {'none': 9, 'placebo': 13, 'rule': 19}
+22 {'none': 9, 'placebo': 13, 'rule': 20}
+23 {'none': 9, 'placebo': 14, 'rule': 21}
+24 {'none': 9, 'placebo': 14, 'rule': 22}
+25 {'none': 9, 'placebo': 14, 'rule': 22}
+26 {'none': 10, 'placebo': 15, 'rule': 23}
+27 {'none': 10, 'placebo': 16, 'rule': 24}
+28 {'none': 11, 'placebo': 17, 'rule': 24}
+29 {'none': 11, 'placebo': 18, 'rule': 25}
+30 {'none': 12, 'placebo': 19, 'rule': 26}
+31 {'none': 13, 'placebo': 19, 'rule': 27}
+32 {'none': 13, 'placebo': 20, 'rule': 28}
+33 {'none': 14, 'placebo': 20, 'rule': 29}
+34 {'none': 15, 'placebo': 20, 'rule': 29}
+35 {'none': 15, 'placebo': 20, 'rule': 30}
+36 {'none': 16, 'placebo': 20, 'rule': 31}
+37 {'none': 16, 'placebo': 20, 'rule': 31}
+38 {'none': 17, 'placebo': 20, 'rule': 32}
+39 {'none': 17, 'placebo': 21, 'rule': 33}
+40 {'none': 17, 'placebo': 21, 'rule': 34}
+41 {'none': 18, 'placebo': 22, 'rule': 35}
+42 {'none': 19, 'placebo': 22, 'rule': 36}
+43 {'none': 20, 'placebo': 23, 'rule': 37}
+44 {'none': 21, 'placebo': 23, 'rule': 38}
+45 {'none': 21, 'placebo': 24, 'rule': 39}
+46 {'none': 21, 'placebo': 25, 'rule': 40}
+47 {'none': 21, 'placebo': 25, 'rule': 41}
+48 {'none': 22, 'placebo': 26, 'rule': 42}
+49 {'none': 22, 'placebo': 27, 'rule': 43}
+50 {'none': 22, 'placebo': 28, 'rule': 44}
+51 {'none': 22, 'placebo': 29, 'rule': 45}
+52 {'none': 22, 'placebo': 29, 'rule': 45}
+53 {'none': 23, 'placebo': 30, 'rule': 46}
+54 {'none': 24, 'placebo': 31, 'rule': 47}
+55 {'none': 24, 'placebo': 31, 'rule': 47}
+56 {'none': 25, 'placebo': 32, 'rule': 48}
+57 {'none': 25, 'placebo': 33, 'rule': 48}
+58 {'none': 25, 'placebo': 34, 'rule': 49}
+59 {'none': 25, 'placebo': 35, 'rule': 50}
+60 {'none': 25, 'placebo': 35, 'rule': 51}
+61 {'none': 25, 'placebo': 35, 'rule': 52}
+62 {'none': 25, 'placebo': 36, 'rule': 53}
+63 {'none': 25, 'placebo': 37, 'rule': 54}
+64 {'none': 25, 'placebo': 37, 'rule': 55}
+65 {'none': 25, 'placebo': 37, 'rule': 55}
+66 {'none': 25, 'placebo': 37, 'rule': 55}
+67 {'none': 25, 'placebo': 37, 'rule': 55}
+68 {'none': 25, 'placebo': 38, 'rule': 56}
+69 {'none': 25, 'placebo': 39, 'rule': 56}
+70 {'none': 25, 'placebo': 39, 'rule': 57}
+71 {'none': 26, 'placebo': 40, 'rule': 57}
+72 {'none': 27, 'placebo': 41, 'rule': 58}
+73 {'none': 28, 'placebo': 41, 'rule': 58}
+74 {'none': 28, 'placebo': 41, 'rule': 59}
+75 {'none': 29, 'placebo': 42, 'rule': 60}
+76 {'none': 29, 'placebo': 43, 'rule': 61}
+77 {'none': 30, 'placebo': 44, 'rule': 62}
+78 {'none': 31, 'placebo': 45, 'rule': 63}
+79 {'none': 31, 'placebo': 46, 'rule': 64}
+80 {'none': 31, 'placebo': 47, 'rule': 65}
+81 {'none': 31, 'placebo': 48, 'rule': 66}
+82 {'none': 31, 'placebo': 49, 'rule': 67}
+83 {'none': 31, 'placebo': 50, 'rule': 68}
+84 {'none': 32, 'placebo': 50, 'rule': 69}
+85 {'none': 33, 'placebo': 50, 'rule': 69}
+86 {'none': 33, 'placebo': 51, 'rule': 70}
+87 {'none': 34, 'placebo': 52, 'rule': 71}
+88 {'none': 34, 'placebo': 53, 'rule': 72}
+89 {'none': 34, 'placebo': 54, 'rule': 73}
+90 {'none': 34, 'placebo': 55, 'rule': 74}
+91 {'none': 35, 'placebo': 55, 'rule': 75}
+92 {'none': 35, 'placebo': 56, 'rule': 76}
+93 {'none': 35, 'placebo': 57, 'rule': 76}
+94 {'none': 36, 'placebo': 57, 'rule': 77}
+95 {'none': 36, 'placebo': 57, 'rule': 77}
+96 {'none': 37, 'placebo': 58, 'rule': 78}
+
+Read the diaries of Asha, Dev and Meera, all three, before you book anything.
+against none (37 right, the rule 78, of 96): fixed 46, broke 5, by luck 2.3e-09
+against placebo (58 right, the rule 78, of 96): fixed 25, broke 5, by luck 0.00032
+It works.
+  0: {'none': 6, 'placebo': 5, 'rule': 8}
+  1: {'none': 6, 'placebo': 13, 'rule': 16}
+  2: {'none': 5, 'placebo': 13, 'rule': 13}
+  3: {'none': 5, 'placebo': 9, 'rule': 13}
+  4: {'none': 5, 'placebo': 11, 'rule': 13}
+  5: {'none': 10, 'placebo': 7, 'rule': 15}

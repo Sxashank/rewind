@@ -35,7 +35,7 @@ export default function Fix({ run, bench: { options, now, start } }) {
             <h3 className="max-w-3xl text-xl leading-snug font-bold">“{f.rule}”</h3>
             <div className="mt-5 grid gap-10 md:grid-cols-2">
               <Race title={`From step ${f.step + 1} of this run`} race={f.here} />
-              {f.everywhere && <Race title="On whole new jobs" race={f.everywhere} />}
+              {f.everywhere.map((race, i) => <Race key={i} title={`On ${race.runs} whole new jobs`} race={race} />)}
             </div>
           </article>
         ))}

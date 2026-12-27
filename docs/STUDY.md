@@ -115,13 +115,17 @@ Llama 3 8B on an RTX 4060 laptop, 79 runs.
 Those 20 took 4,382 decisions instead of 16,735. That is about a quarter, the same as on the stand-in agent. Over 90% of what the model was sent was still in its memory from the step before.
 
 ### The whole loop: find, fix, prove
-In the diary jobs Rewind named a step 4 times, and all 4 were the same mistake: **booking an hour before every diary had been read**. That suggested a rule, which was written down and then tried on 48 whole new jobs.
+In the diary jobs Rewind named a step 4 times, and all 4 were the same mistake: **booking an hour before every diary had been read**. That suggested a rule: "Read the diaries of Asha, Dev and Meera, all three, before you book anything."
 
-| "Read the diaries of Asha, Dev and Meera, all three, before you book anything." | Right, of 48 | The rule fixed | The rule broke | By luck |
+| Whole new jobs right | No rule | Placebo | The rule | Rule against placebo, by luck |
 |---|---|---|---|---|
-| No rule | 18 | 21 | 0 | 0.000001 |
-| Placebo | 25 | 15 | 1 | 0.0005 |
-| **The rule** | **39** | | | |
+| First test, 48 jobs | 18 | 25 | 39 | 0.0005 |
+| Repeat, 24 jobs | 10 | 15 | 16 | 1, no difference seen |
+| **Final test, 96 jobs** | **37 (39%)** | **58 (60%)** | **78 (81%)** | **0.0003** |
+
+- After the first test we thought we were done. The repeat could not tell the rule from the placebo, so we planned one bigger test, fixed the bar at 5% before it ran, and agreed to report it either way. It fixed 25 and broke 5 against the placebo, and 46 against 5 with no rule.
+- The placebo helped too: 58 against 37. About half of the gain comes from adding any careful-sounding sentence. Compared only with "before", the rule would look twice as good as it is.
+- From the failed step itself (12 futures) the rule showed nothing: 9 right, against 10 with the placebo. A small test on one run can miss a real effect.
 
 ### Three fixes that failed
 On the refund desk, Rewind mostly said that no single step was to blame. Three ideas were tried there, and none worked:
@@ -142,7 +146,7 @@ Between 10 and 12 of the 79 runs have a step that comes out differently when ask
 ### What this does not show
 - The desk and the diary are small worlds that I made up. Nothing here says how Rewind does on long tasks such as writing code.
 - Accuracy is known only for the stand-in agent. For the real model nobody knows the true answer. The best evidence there is that acting on Rewind's answer worked.
-- That happened once, in one world, with one model.
+- That worked in one world, with one model, on six different diaries.
 - The rule fixes a mistake that is easy to understand once you see it. A person reading a few of the runs might have found it too.
 - Failures with two nearly equal causes (45 of 262) are left out of the accuracy table, but not out of the "when it said it was sure" figures.
 - Not tested on Who&When Pro yet.

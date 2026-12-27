@@ -50,7 +50,7 @@ def main():
         show(lab.explain(os.path.basename(a.tape).split(".")[0], Tape.load(a.tape), tell=tell))
     elif a.do == "fix":
         f = lab.try_fix(a.case, a.rule, runs=a.runs, tell=tell)["fixes"][-1]
-        for name, r in (("from the step that failed", f["here"]), ("on whole jobs", f["everywhere"])):
+        for name, r in (("from the step that failed", f["here"]), ("on whole jobs", (f["everywhere"] or [None])[-1])):
             if r:
                 print(f"\r{name}, right out of {r['runs']}: nothing {r['right']['none']}, placebo {r['right']['placebo']}, your rule {r['right']['rule']}. {'It works.' if r['works'] else 'Not proven.'}")
     else:

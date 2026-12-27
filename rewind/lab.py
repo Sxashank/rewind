@@ -46,10 +46,13 @@ def try_fix(name, rule, futures=12, runs=0, tell=quiet):
     step = 0 if done["finding"]["verdict"] == "unlikely" else done["finding"]["step"]
     total = futures + runs
     said = lambda before: lambda won: tell("fixing", done=before + len(won["rule"]), most=total)  # noqa: E731
-    result = {"rule": rule, "step": step, "here": fix.here(tape, agents, step, futures, said(0)), "everywhere": None}
+    before = next((f["everywhere"] for f in done["fixes"] if f["rule"] == rule), [])
+    result = {"rule": rule, "step": step, "here": fix.here(tape, agents, step, futures, said(0)), "everywhere": list(before)}
     if runs:
         world = WORLDS[tape.world]
-        result["everywhere"] = fix.everywhere(world, agents, [world.JOBS[i % len(world.JOBS)] for i in range(runs)], watch=said(futures))
+        jobs = [world.JOBS[i % len(world.JOBS)] for i in range(runs)]
+        # Testing a rule again uses new luck and keeps the old result, so a second try can't quietly replace the first
+        result["everywhere"].append(fix.everywhere(world, agents, jobs, f"fix {len(before)}", said(futures)))
     done["fixes"] = [f for f in done["fixes"] if f["rule"] != rule] + [result]
     case.save(done, tape)
     return done

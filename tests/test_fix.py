@@ -42,8 +42,10 @@ class Fixes(unittest.TestCase):
             lab.try_fix(done["id"], "Check the name.", 12, 24)
             again = lab.try_fix(done["id"], "Check the name.", 12, 24)
             self.assertEqual(len(again["fixes"]), 1)
-            self.assertEqual((again["fixes"][0]["here"]["runs"], again["fixes"][0]["everywhere"]["runs"]), (12, 24))
-            self.assertTrue(again["fixes"][0]["everywhere"]["works"])
+            self.assertEqual((again["fixes"][0]["here"]["runs"], [e["runs"] for e in again["fixes"][0]["everywhere"]]), (12, [24, 24]))
+            first, second = again["fixes"][0]["everywhere"]
+            self.assertTrue(second["works"])
+            self.assertNotEqual(first, second)  # new luck, so new evidence
             self.assertTrue(case.index()[0]["fixed"])
 
     def test_an_agent_that_cannot_read_rules_says_so(self):
