@@ -3,7 +3,11 @@
 Each was written down here before it ran. The bar is 5% divided by the number of ideas tried in that world,
 so trying many things doesn't make luck look like a fix.
 
+The diary rule won its first 48 jobs, but a repeat on 24 more could not tell it from the placebo. So it gets one
+last test on 96 new jobs, planned before it ran, and that result is the one we report.
+
 Run: python experiments/ideas.py diary 48
+     python experiments/ideas.py diary 96 final
 """
 import os
 import sys
@@ -21,7 +25,7 @@ IDEAS = {
     "desk": (3, 'Start every JSON object with a "why" key, before "tool": one short sentence that uses the facts you have seen so far to decide this step, including any sum you need.'),
 }
 
-name, runs = sys.argv[1], int(sys.argv[2])
+name, runs, again = sys.argv[1], int(sys.argv[2]), " ".join(sys.argv[3:])
 world, (tried, rule), wins = WORLDS[name], IDEAS[name], {}
 
 
@@ -30,7 +34,7 @@ def watch(won):
     print(len(won["rule"]), {k: sum(w) for k, w in won.items()}, flush=True)
 
 
-out = everywhere(world, rivals(Model(), rule), [world.JOBS[i % len(world.JOBS)] for i in range(runs)], salt=f"idea {name}", watch=watch)
+out = everywhere(world, rivals(Model(), rule), [world.JOBS[i % len(world.JOBS)] for i in range(runs)], salt=f"idea {name} {again}".strip(), watch=watch)
 print(f"\n{rule}")
 for rival in ("none", "placebo"):
     r = out[rival]
