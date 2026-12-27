@@ -1,0 +1,27 @@
+
+Slips near the end
+360 runs, 79 failed, 56 with one clear cause, 0 of those a tool's fault. All replays exact: True.
+  blame the refund       right  60.7% (48 to 73)      decisions made      0
+  separate luck          right  83.9% (73 to 93)      decisions made    419
+  shared luck            right  87.5% (79 to 95)      decisions made    418
+  shared luck, merged    right  87.5% (79 to 95)      decisions made    126
+  stops when sure        right  92.9% (86 to 98)      decisions made    205
+  Named a moment in 68 of 79. Right when it did:  91.2% (84 to 97)
+
+Slips near the start
+360 runs, 117 failed, 117 with one clear cause, 0 of those a tool's fault. All replays exact: True.
+  blame the refund       right   8.5% (3 to 14)       decisions made      0
+  separate luck          right  94.0% (90 to 97)      decisions made    445
+  shared luck            right  98.3% (96 to 100)     decisions made    443
+  shared luck, merged    right  98.3% (96 to 100)     decisions made    124
+  stops when sure        right 100.0% (100 to 100)    decisions made    126
+  Named a moment in 117 of 117. Right when it did: 100.0% (100 to 100)
+
+Tools that fail, and an agent that carries on
+360 runs, 66 failed, 44 with one clear cause, 36 of those a tool's fault. All replays exact: True.
+  blame the refund       right  18.2% (9 to 30)       decisions made      0
+  separate luck          right  81.8% (70 to 93)      decisions made    418
+  shared luck            right  84.1% (73 to 93)      decisions made    416
+  shared luck, merged    right  84.1% (73 to 93)      decisions made    102
+  stops when sure        right  90.9% (82 to 98)      decisions made    126
+  Named a moment in 60 of 66. Right when it did:  88.3% (80 to 95)

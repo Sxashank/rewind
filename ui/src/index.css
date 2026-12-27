@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-shell: #ff5b1f;      /* a real flight recorder is painted this, so it can be found */
+  --color-ink: #131c1f;
+  --color-window: #18262a;
+  --color-paper: #eef1f1;
+  --color-line: #cfd7d8;
+  --color-soft: #55666b;
+  --color-dim: #8fa3a8;
+  --color-good: #7ce3bd;
+  --color-good-ink: #0d7a57;
+  --color-bad-ink: #b93608;
+}
+
+@utility wide {
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: white; }
+}
