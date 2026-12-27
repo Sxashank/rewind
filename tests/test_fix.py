@@ -1,5 +1,8 @@
+import tempfile
 import unittest
+from unittest import mock
 
+from rewind import case, lab
 from rewind.agents import Clerk
 from rewind.fix import by_luck, everywhere, here
 from rewind.tape import record
@@ -27,6 +30,12 @@ class Fixes(unittest.TestCase):
         step = next(i for i, s in enumerate(tape.steps) if s["action"]["tool"] == "list_orders")
         out = here(tape, {"none": SLOPPY, "placebo": SLOPPY, "rule": CAREFUL}, step, 30)
         self.assertGreater(out["right"]["rule"], out["right"]["none"])
+
+    def test_an_agent_that_cannot_read_rules_says_so(self):
+        with tempfile.TemporaryDirectory() as shelf, mock.patch.object(case, "SHELF", shelf):
+            done = lab.new_run("desk", 0, "stand-in")
+            with self.assertRaisesRegex(ValueError, "can't read rules"):
+                lab.try_fix(done["id"], "Be careful.")
 
     def test_the_sign_test(self):
         self.assertEqual(by_luck(0, 0), 1)

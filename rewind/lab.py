@@ -38,8 +38,13 @@ def explain(name, tape, agent=None, tell=quiet, most=MOST):
 def try_fix(name, rule, futures=12, runs=0, tell=quiet):
     """Tries a rule from the step that lost the task and, if asked, on whole new runs too."""
     done, tape = case.load(name), Tape.load(os.path.join(case.SHELF, name + ".tape.jsonl"))
-    agents = fix.rivals(by_name(tape.agent), rule)
-    step, total = done["finding"]["step"], futures + runs
+    agent = by_name(tape.agent)
+    if not hasattr(agent, "with_rule"):
+        raise ValueError(f"The {agent.name} agent can't read rules. Use a run from a real model.")
+    agents = fix.rivals(agent, rule)
+    # When no step is to blame the instructions are, so the rule gets to work from the beginning
+    step = 0 if done["finding"]["verdict"] == "unlikely" else done["finding"]["step"]
+    total = futures + runs
     said = lambda before: lambda won: tell("fixing", done=before + len(won["rule"]), most=total)  # noqa: E731
     result = {"rule": rule, "step": step, "here": fix.here(tape, agents, step, futures, said(0)), "everywhere": None}
     if runs:

@@ -5,7 +5,8 @@ export default function Proof({ run: { proof, right, finding: f } }) {
   const facts = [
     [`${proof.rebuilt} of ${proof.steps}`, proof.exact ? 'steps came out exactly the same when the run was replayed from the start.' : 'steps came out the same when replayed. The rest differ, so treat this answer with care.'],
     ...(f ? [
-      right ? [f.futures, 'futures tried from every step. That is enough for a rough idea of the chances, not an exact one.'] : [percent(f.sure), 'sure that the biggest loss happened at the step named above. Below 90%, Rewind won’t name one.'],
+      right ? [f.futures, 'futures tried from every step. That is enough for a rough idea of the chances, not an exact one.'] : f.verdict === 'found' ? [percent(f.sure), 'sure that the biggest loss happened at the step named above. Below 90%, Rewind won’t name one.']
+          : [f.futures, `futures tried from every step. No step stood out enough to name: that takes 90%, and the likeliest reached ${percent(f.sure)}.`],
       [f.made.toLocaleString(), `decisions made to find out, instead of ${f.unshared.toLocaleString()}. Futures that meet again are only run once.`],
     ] : []),
   ];

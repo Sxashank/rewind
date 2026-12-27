@@ -5,10 +5,7 @@ import Proof from './components/Proof.jsx';
 import Recorder from './components/Recorder.jsx';
 import Runs from './components/Runs.jsx';
 import Step from './components/Step.jsx';
-import { closest } from './words.js';
-
-// Where the head stops: the step that lost it or, if it worked, the step that came closest to losing it
-const startAt = ({ right, finding, steps }) => (!finding ? steps.length - 1 : right ? closest(finding) : finding.step);
+import { startAt } from './words.js';
 
 const inAddress = () => decodeURIComponent(location.hash.slice(1));
 

@@ -1,0 +1,8 @@
+{"world": "desk", "job": {"person": "Asha Rao", "item": "lamp"}, "luck": ["desk 1", null, null], "right": false, "agent": "llama3:latest"}
+{"action": {"tool": "find_customer", "args": {"name": "Asha Rao"}}, "seen": "{\"Asha Rao\": \"c1\", \"Asha Roy\": \"c2\"}", "before": {"closed": false, "refunds": [], "emails": []}, "mark": "1ac89f0222d2add5"}
+{"action": {"tool": "list_orders", "args": {"customer": "c1"}}, "seen": "{\"o11\": \"kettle\", \"o12\": \"lamp\"}", "before": {"closed": false, "refunds": [], "emails": []}, "mark": "1ac89f0222d2add5"}
+{"action": {"tool": "open_order", "args": {"order": "o12"}}, "seen": "{\"customer\": \"c1\", \"item\": \"lamp\", \"price\": 950, \"opened\": false, \"days_since_delivery\": 4}", "before": {"closed": false, "refunds": [], "emails": []}, "mark": "1ac89f0222d2add5"}
+{"action": {"tool": "read_policy", "args": {}}, "seen": "Delivered over 30 days ago: no refund, email the customer the amount 0. Within 30 days and unopened: refund the full price. Within 30 days and opened: refund 80 percent of the price.", "before": {"closed": false, "refunds": [], "emails": []}, "mark": "1ac89f0222d2add5"}
+{"action": {"tool": "refund", "args": {"order": "o12", "amount": 760}}, "seen": "Refund sent.", "before": {"closed": false, "refunds": [], "emails": []}, "mark": "3ce4de3dfab44874"}
+{"action": {"tool": "email", "args": {"customer": "c1", "amount": 760}}, "seen": "Email sent.", "before": {"closed": false, "refunds": [["o12", 760]], "emails": []}, "mark": "e9198f7259be9b9a"}
+{"action": {"tool": "finish", "args": {}}, "seen": "Closed.", "before": {"closed": false, "refunds": [["o12", 760]], "emails": [["c1", 760]]}, "mark": "40d32fb869b09eda"}

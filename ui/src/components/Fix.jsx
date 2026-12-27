@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { busy } from '../api.js';
+import { startAt } from '../words.js';
 import Tally from './Tally.jsx';
 
 const NAMES = { none: 'No new rule', placebo: 'A rule that says nothing useful', rule: 'Your rule' };
@@ -15,7 +16,7 @@ export default function Fix({ run, bench: { options, now, start } }) {
   return (
     <section aria-labelledby="fix">
       <h2 id="fix" className="wide text-3xl font-bold">Fix it, and prove it</h2>
-      <p className="mt-3 max-w-2xl text-soft">Give the agent one more rule. Rewind goes back to step {run.finding.step + 1} and tries it against no rule and against a placebo, all with the same luck.</p>
+      <p className="mt-3 max-w-2xl text-soft">Give the agent one more rule. Rewind goes back to step {startAt(run) + 1} and tries it against no rule and against a placebo, all with the same luck.</p>
       {canTry ? (
         <form className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" onSubmit={(e) => { e.preventDefault(); start('fix', { case: run.id, rule }); }}>
           <label className="sr-only" htmlFor="rule">The new rule</label>
@@ -39,7 +40,6 @@ export default function Fix({ run, bench: { options, now, start } }) {
 }
 
 function Race({ title, race }) {
-  const { fixed, broke } = race.none;
   return (
     <div>
       <h4 className="font-bold">{title}: <span className={race.works ? 'text-good-ink' : 'text-bad-ink'}>{race.works ? 'it works' : 'not proven'}</span></h4>
@@ -52,7 +52,7 @@ function Race({ title, race }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-soft">Compared with no rule, it fixed {fixed} and broke {broke}.</p>
+      <p className="mt-3 text-sm text-soft">Compared with no rule, yours fixed {race.none.fixed} and broke {race.none.broke}. Compared with the placebo, it fixed {race.placebo.fixed} and broke {race.placebo.broke}. It has to win both by more than luck.</p>
     </div>
   );
 }

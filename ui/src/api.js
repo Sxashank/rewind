@@ -16,6 +16,7 @@ export function useBench(onDone) {
   const [options, setOptions] = useState(null);
   const [now, setNow] = useState({ stage: 'idle' });
   const timer = useRef();
+  const following = useRef(false); // a job that ended before this page opened is old news
   const done = useRef(onDone);
   done.current = onDone;
 
@@ -23,8 +24,9 @@ export function useBench(onDone) {
     clearTimeout(timer.current);
     read('api/now').then((news) => {
       setNow(news);
-      if (news.stage === 'done') done.current(news.case);
-      if (busy(news)) timer.current = setTimeout(watch, 500);
+      if (news.stage === 'done' && following.current) done.current(news.case);
+      following.current = busy(news);
+      if (following.current) timer.current = setTimeout(watch, 500);
     }).catch(() => setNow({ stage: 'failed', why: 'Rewind stopped running on this computer.' }));
   }, []);
 
@@ -39,6 +41,7 @@ export function useBench(onDone) {
       const { why } = await r.json();
       if (why) return setNow({ stage: 'failed', why });
       setNow({ stage: 'starting' });
+      following.current = true;
       watch();
     } catch {
       setNow({ stage: 'failed', why: 'Rewind stopped running on this computer.' });

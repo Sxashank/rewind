@@ -19,19 +19,26 @@ export function readable(text) {
 }
 
 export const percent = (x) => `${Math.round(100 * x)}%`;
-export const times = (n) => (n === 1 ? 'once' : `${n} times`);
 
 /** The most successful thing the agent did here in other futures, if it beats what it did in this run. */
 export function betterChoice(step) {
   const same = (a, b) => a.tool === b.tool && JSON.stringify(a.args) === JSON.stringify(b.args);
   const mine = step.choices?.find((c) => same(c.action, step));
-  const rate = (c) => (c ? c.right / c.times : 0);
+  // One lucky try must not beat nine out of ten, so every choice starts with one imaginary win and three losses
+  const rate = (c) => (c ? (c.right + 1) / (c.times + 4) : 0);
   const best = step.choices?.filter((c) => !same(c.action, step)).sort((a, b) => rate(b) - rate(a) || b.times - a.times)[0];
-  return best && rate(best) > rate(mine) ? best : null;
+  return best?.right && rate(best) > rate(mine) ? best : null;
 }
 
 /** The step where success was least certain. */
 export const closest = (f) => Math.floor(f.chances.indexOf(Math.min(...f.chances)) / 2);
+
+/** Where to look first: the step that lost it, the closest call if it worked, or the beginning if no step is to blame. */
+export function startAt({ right, finding, steps }) {
+  if (!finding) return steps.length - 1;
+  if (right) return closest(finding);
+  return finding.verdict === 'unlikely' ? 0 : finding.step;
+}
 
 export function verdict(run) {
   const f = run.finding;
@@ -51,7 +58,7 @@ export function verdict(run) {
   if (f.who === 'tool') return { title, text: 'The agent chose well enough. What the tool sent back is what hurt.' };
   const better = betterChoice(step);
   const did = `It chose “${actionName(step)}”.`;
-  return { title, text: better ? `${did} When it chose “${actionName(better.action)}”, it got the job right ${better.right} of ${times(better.times)}.` : did };
+  return { title, text: better ? `${did} When it chose “${actionName(better.action)}”, it got the job right in ${better.right} of ${better.times} ${better.times === 1 ? 'try' : 'tries'}.` : did };
 }
 
 export const STAGES = {

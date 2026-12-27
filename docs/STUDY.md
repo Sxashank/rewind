@@ -60,40 +60,83 @@ Replaying agents to find the bad step is a **busy** area. We can't claim that id
 
 **Our claim to test:** one engine that saves the model's memory, the world and the randomness together can find the step to blame with fewer and cheaper re-runs, on one 8 GB laptop GPU, and can prove every replay.
 
-## What we have so far
+## Five questions that changed the design
 
-Stage 1 is built: record a run, prove it replays, branch from any step, and measure which step lost the task.
+The first version worked, but it did not survive these.
 
-**On a stand-in agent whose mistakes are known** (300 runs each, 95% ranges in brackets):
+| We asked | What was wrong | What Rewind does now |
+|---|---|---|
+| Whose fault is a step? | Going back to a step changed both the agent's decision and the tool's answer, so a broken tool looked like a bad decision. | Each step has two moments, and each gets its own drop. |
+| What if there is no culprit? | It always named a step, even on a coin flip. | It names one only when it is 90% sure. Otherwise it says "too close to call" or "change the instructions". |
+| Why run the same thing twice? | Two futures with the same luck in the same situation must end the same way, yet both were run. | Each situation is run once per future. Working back from the end, most moments cost one decision. |
+| So what? | Knowing the step fixes nothing. | You write a rule. It is tried from that step, with luck that was not used to find the step, against no rule and a placebo. |
+| Does it work for anything else? | The recorder was wired to one toy desk. | A world is a small class. There are two, and the engine knows neither. |
 
-| Futures tried per step | Mistakes near the start: shared luck | separate luck | Mistakes near the end: shared luck | separate luck |
+## Results
+
+### Is the blame right?
+Checked on an agent whose slips have known chances, 360 runs of each kind, with 95% ranges in brackets. The truth is measured with 600 futures. "Decisions" is how often the agent had to be asked, which is the real cost with a real model.
+
+| 8 futures from every step, unless it says otherwise | Slips near the end | Slips near the start | Failing tools | Decisions |
 |---|---|---|---|---|
-| 2 | **76.8%** (73 to 81) | 61.2% (57 to 66) | **81.8%** (76 to 88) | 57.8% (52 to 63) |
-| 4 | **91.5%** (88 to 94) | 75.6% (72 to 80) | 90.5% (85 to 95) | 84.0% (79 to 89) |
-| 8 | **97.2%** (96 to 98) | 87.5% (85 to 90) | 94.5% (90 to 99) | 93.5% (89 to 97) |
-| 32 | 100% | 99.6% | 96.0% | 96.7% |
+| Blame the refund or, without one, the email | 60.7% (48 to 73) | 8.5% (3 to 14) | 18.2% (9 to 30) | 0 |
+| Separate luck | 83.9% (73 to 93) | 94.0% (90 to 97) | 81.8% (70 to 93) | 418 to 445 |
+| Shared luck | 87.5% (79 to 95) | 98.3% (96 to 100) | 84.1% (73 to 93) | 416 to 443 |
+| Shared luck, each situation run once | 87.5% | 98.3% | 84.1% | **102 to 126** |
+| The same, stopping when sure (6 to 40 futures) | **92.9%** (86 to 98) | **100%** | **90.9%** (82 to 98) | 126 to 205 |
 
-- Sharing luck helps most when re-runs are few. With enough of them, both methods work.
-- Forking from a saved step ran about 43% fewer steps than starting over (257 against 449).
-- Blaming the harmful action scores 89% when mistakes come late, but only 11% when they come early.
+- Running each situation once gave exactly the same answers for about a quarter of the decisions.
+- In the third column, 36 of 44 failures were a tool's fault. The first version could not have said so.
+- When it said it was at least 90% sure, it was right 91%, 100% and 88% of the time. The 88% is a little below what it promises, though the range (80 to 95) includes 90.
+- Shared luck beats separate luck in all three, but the ranges overlap in two of them, so only "near the start" is a clear win.
 
-**On a real model** (Llama 3 8B on an RTX 4060): 42 of 42 steps came out identical when asked again, both ways.
+### On a real model
+Llama 3 8B on an RTX 4060 laptop, 79 runs.
 
-### What this does not show yet
-- The stand-in agent is simple, and I chose how often it slips. Real models may behave differently.
-- 42 steps from 5 runs is a small check, one request at a time. Serving several at once is where exact replay usually breaks.
-- All five real runs succeeded, so blame has not been tested on a real model's failure.
-- Runs are about 7 steps long. Forking should save more on longer ones, but we haven't measured it.
-- 22 of the 77 late failures had two steps nearly tied and were left out, because they have no single right answer.
+| | Refund desk | Diary |
+|---|---|---|
+| Jobs done right | 23 of 60 | 8 of 19 |
+| Runs that replay exactly | 54 of 60 | 15 of 19 |
+
+**Replays are not always exact.** The first version checked 42 steps, found no difference, and that was too small a check. In 10 of 79 runs at least one step came out differently when asked again. Our guess, not yet tested, is that the model's saved memory is rebuilt slightly differently each time. The screen always shows how many steps matched.
+
+**Only two of these failures have been explained so far**, the first two in the order they were recorded:
+
+| Run | What Rewind said | Decisions |
+|---|---|---|
+| desk-001 | No single step. It got this job right in 0 of 12 futures, so the instructions need to change. | 107 instead of 610 |
+| desk-002 | Step 6, the refund, 96% sure. | 270 instead of 977 |
+
+**The first full loop, on desk-002.** Llama opened an order for a fan when the customer asked about a kettle, and step 6 was its last chance to notice. We tried two rules from that step, 12 futures each:
+
+| | Right |
+|---|---|
+| No rule | 5 of 12 |
+| Placebo | 0 of 12 |
+| "Check the delivery date, then whether it was opened" | 0 of 12 |
+| "Check that the item in the order is the one the customer asked about" | 7 of 12 |
+
+- The first rule sounded sensible and did harm. It ignored what the replays showed.
+- The second beat the placebo (7 fixed, 0 broken, 1.6% likely by luck) but not clearly no rule at all (4 fixed, 2 broken). Rewind calls it **not proven**, and so do we.
+- The placebo also did harm. For this model, any extra sentence can hurt, which is why comparing only with "before" can mislead.
+
+### What this does not show
+- The desk and the diary are small worlds that I made up. Nothing here says how Rewind does on long tasks such as writing code.
+- Accuracy is known only for the stand-in agent. For the real model nobody knows the true answer, so we can only report what Rewind said and how sure it was.
+- Two explained failures are examples, not a result.
+- One model, one computer, one request at a time.
+- Failures with two nearly equal causes (45 of 262) are left out of the accuracy table, but not out of the "when it said it was sure" figures.
+- We have not compared against an AI judge yet, or tested on Who&When Pro.
 
 ## What to build next
 
 | Stage | Build | It works if |
 |---|---|---|
-| 2 | Harder jobs where Llama 3 really fails, plus broken tools on purpose | We collect 50 or more real failures that replay exactly |
-| 3 | Our own engine: load a small model, save its memory at every step, fork from it | A forked answer matches a from-scratch answer, token for token |
-| 4 | Shared luck inside the model's word choices | Fewer futures needed than with separate luck, on real failures |
-| 5 | Compare against an AI judge, and test on Who&When Pro | We report cost and accuracy with ranges, even if we lose |
+| 2 | Explain the other 46 real failures and test rules on whole new jobs (`experiments/real_failures.py`, `experiments/fixes.py`) | A rule beats both rivals on 24 or more new jobs |
+| 3 | Compare with an AI judge on the same failures | We report cost and accuracy with ranges, even if we lose |
+| 4 | Find out why some replays differ, by saving the model's memory ourselves | Every tape replays exactly |
+| 5 | A bigger world, such as fixing a bug in a small program | Runs of 30 steps or more can be explained in minutes |
+| 6 | Test on Who&When Pro | We beat naming the last step, by more than luck |
 
 ## Learn these first
 
@@ -109,4 +152,6 @@ Stage 1 is built: record a run, prove it replays, branch from any step, and meas
 - Your copies agree with each other. Why doesn't that prove the replay is right?
 - When does sharing luck stop helping, and why?
 - What must be saved for a branch to be exact? Name three things.
+- Why can two futures be merged when they meet, and what would make that wrong?
+- Your rule beat no rule but not the placebo. What does that mean?
 - If two steps are equally to blame, what does your method say?
