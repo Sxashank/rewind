@@ -2,7 +2,13 @@
 
 Find the step where an AI agent lost the task, and prove what fixes it.
 
+**[Try it online](https://rewind-replay.vercel.app)** with 21 saved runs, 20 of them real failures of Llama 3.
+
+[![Rewind showing that step 1 lost the job](ui/public/cover.png)](https://rewind-replay.vercel.app)
+
 When an agent fails, the step that *looks* wrong is often not the one that caused it. Rewind goes back to every step, lets the agent carry on again and again, and measures where the chance of success fell. Then you write a rule, and it tests that rule against a placebo.
+
+To record your own runs and test your own rules:
 
 ```bash
 cd ui && npm install && npm run build && cd ..

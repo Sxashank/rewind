@@ -1,19 +1,19 @@
 import { useState } from 'react';
-import { busy } from '../api.js';
+import { busy, CODE } from '../api.js';
 import { startAt } from '../words.js';
 import Tally from './Tally.jsx';
 
 const NAMES = { none: 'No new rule', placebo: 'A rule that says nothing useful', rule: 'Your rule' };
 
 /** Write a rule, and see whether it really helps. It has to beat a placebo, not just look better than before. */
-export default function Fix({ run, bench: { options, now, start } }) {
+export default function Fix({ run, bench: { options, saved, now, start } }) {
   const [rule, setRule] = useState('');
   const [everywhere, setEverywhere] = useState(false);
   const canTry = options?.agents.includes(run.agent) && run.real;
   const working = busy(now);
   const why = !run.real ? 'This run used the stand-in agent, which can’t read rules. Open a run from a real model to try one.'
-    : options ? 'Start Ollama on this computer to test a rule.'
-      : 'You are looking at saved results. To test your own rule, run Rewind on your computer.';
+    : saved ? <>You are looking at saved results. To test your own rule, <a className="font-bold underline underline-offset-4" href={CODE}>get the code</a> and run Rewind on your computer.</>
+      : options && 'Start Ollama on this computer to test a rule.';
   return (
     <section aria-labelledby="fix">
       <h2 id="fix" className="wide text-3xl font-bold">Fix it, and prove it</h2>
@@ -28,7 +28,7 @@ export default function Fix({ run, bench: { options, now, start } }) {
             <span>Also try it on 24 whole new jobs. This takes several minutes, but a rule that saves one run can break others.</span>
           </label>
         </form>
-      ) : <p className="mt-5 max-w-2xl rounded-xl bg-white px-5 py-4">{why}</p>}
+      ) : why && <p className="mt-5 max-w-2xl rounded-xl bg-white px-5 py-4">{why}</p>}
       <div className="mt-8 grid gap-8">
         {[...run.fixes].reverse().map((f) => (
           <article key={f.rule} className="border-t-2 border-ink pt-5">

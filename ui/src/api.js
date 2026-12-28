@@ -8,12 +8,15 @@ async function read(path) {
   return r.json();
 }
 
+export const CODE = 'https://github.com/Sxashank/rewind';
+
 export const readRuns = () => read('cases/index.json');
 export const readCase = (id) => read(`cases/${encodeURIComponent(id)}.json`);
 
-/** What this computer can do, and the job it is doing now. `options` is null when there is no server. */
+/** What this computer can do, and the job it is doing now. `options` is null until a server answers, and `saved` is true when there is none. */
 export function useBench(onDone) {
   const [options, setOptions] = useState(null);
+  const [saved, setSaved] = useState(false);
   const [now, setNow] = useState({ stage: 'idle' });
   const timer = useRef();
   const following = useRef(false); // a job that ended before this page opened is old news
@@ -31,7 +34,7 @@ export function useBench(onDone) {
   }, []);
 
   useEffect(() => {
-    read('api/options').then((o) => { setOptions(o); watch(); }).catch(() => {});
+    read('api/options').then((o) => { setOptions(o); watch(); }).catch(() => setSaved(true));
     return () => clearTimeout(timer.current);
   }, [watch]);
 
@@ -48,7 +51,7 @@ export function useBench(onDone) {
     }
   }, [watch]);
 
-  return { options, now, start };
+  return { options, saved, now, start };
 }
 
 export const busy = (now) => !['idle', 'done', 'failed'].includes(now.stage);

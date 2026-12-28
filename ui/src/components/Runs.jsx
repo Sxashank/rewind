@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import { busy } from '../api.js';
-import { toolName } from '../words.js';
+import { busy, CODE } from '../api.js';
+import { agentName, toolName } from '../words.js';
 
 const RESULT = {
   found: (r) => `Lost at “${toolName(r.tool)}”${r.who === 'tool' ? ', by the tool' : ''}`,
@@ -35,7 +35,7 @@ export default function Runs({ runs, current, bench }) {
                   <a href={`#${r.id}`} aria-current={r.id === current} onClick={() => setOpen(false)} className={`block rounded-lg px-3 py-2.5 leading-snug hover:bg-paper ${r.id === current ? 'bg-paper' : ''}`}>
                     <span className="line-clamp-1 font-semibold">{shortTask(r.task)}</span>
                     <span className={`text-sm ${r.right ? 'text-good-ink' : 'text-bad-ink'}`}>{r.right ? 'It worked' : RESULT[r.verdict]?.(r) ?? 'It failed'}</span>
-                    <span className="text-sm text-soft">{`, ${r.agent.split(':')[0]}`}</span>
+                    <span className="text-sm text-soft">{`, ${agentName(r.agent)}`}</span>
                   </a>
                 </li>
               ))}
@@ -47,10 +47,11 @@ export default function Runs({ runs, current, bench }) {
   );
 }
 
-function Record({ bench: { options, now, start }, onStart }) {
+function Record({ bench: { options, saved, now, start }, onStart }) {
   const [pick, setPick] = useState('0/0');
   const [agent, setAgent] = useState('');
-  if (!options) return <p className="rounded-lg bg-paper px-4 py-3 text-sm leading-relaxed">To record your own runs, get the code and start it with <b className="whitespace-nowrap">python -m rewind</b>.</p>;
+  if (saved) return <p className="rounded-lg bg-paper px-4 py-3 text-sm leading-relaxed">These runs were recorded on a laptop. To record your own, <a className="font-bold underline underline-offset-4" href={CODE}>get the code</a> and start it with <b className="whitespace-nowrap">python -m rewind</b>.</p>;
+  if (!options) return null;
   const [w, job] = pick.split('/').map(Number);
   const world = options.worlds[w];
   const agents = options.agents.filter((a) => world.agents === 'any' || a !== 'stand-in');

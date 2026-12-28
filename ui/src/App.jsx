@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { busy, readCase, readRuns, useBench } from './api.js';
+import { busy, CODE, readCase, readRuns, useBench } from './api.js';
 import Fix from './components/Fix.jsx';
 import How from './components/How.jsx';
 import Proof from './components/Proof.jsx';
@@ -60,7 +60,7 @@ export default function App() {
         </main>
       )}
       <footer className="mx-auto max-w-6xl px-5 pb-10 text-sm text-soft sm:px-8">
-        Made by Sai Shashank. <a className="underline underline-offset-4 hover:text-ink" href="https://github.com/Sxashank">GitHub</a>
+        Made by <a className="underline underline-offset-4 hover:text-ink" href="https://sai-shashank-phi.vercel.app">Sai Shashank</a>. <a className="underline underline-offset-4 hover:text-ink" href={CODE}>Code</a>
       </footer>
     </>
   );

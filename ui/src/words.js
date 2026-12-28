@@ -53,10 +53,13 @@ export function betterChoice(step) {
 /** The step where success was least certain. */
 export const closest = (f) => Math.floor(f.chances.indexOf(Math.min(...f.chances)) / 2);
 
-/** The job in a few words, for the line above the verdict. */
-export function job(task) {
+/** "llama3:latest" is a file name. People call it Llama 3. */
+export const agentName = (agent) => (agent === 'stand-in' ? 'A stand-in agent' : agent.split(':')[0].replace(/^llama(\d)/, 'Llama $1'));
+
+/** Who was asked to do what, for the line above the verdict. */
+export function job({ task, agent }) {
   const refund = task.match(/^Handle (.+?)'s refund request for their (\w+)/);
-  return refund ? `The job: refund ${refund[1]}’s ${refund[2]}` : 'The job: find a free hour for three people';
+  return `${agentName(agent)} was asked to ${refund ? `refund ${refund[1]}’s ${refund[2]}` : 'find a free hour for three people'}`;
 }
 
 /** Where to look first: the step that lost it, the closest call if it worked, or the beginning if no step is to blame. */

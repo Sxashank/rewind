@@ -70,7 +70,7 @@ export default function Window({ run, step, onStep, still }) {
             {[1, 0.5, 0].map((c) => (
               <g key={c}>
                 <line x1={SIDE} x2={width - SIDE} y1={y(c)} y2={y(c)} stroke="white" strokeOpacity={0.12} />
-                <text x={SIDE + 14} y={y(c) - 7} fontSize="12" fill="var(--color-dim)">{c === 1 ? 'Always works from here' : c ? '50%' : 'Never'}</text>
+                <text x={SIDE + 14} y={y(c) + (c ? -7 : 17)} fontSize="12" fill="var(--color-dim)">{c === 1 ? 'Always works from here' : c ? '50%' : 'Never'}</text>
               </g>
             ))}
             {threads.map((f, i) => <Thread key={`${step}-${i}`} i={i} of={threads.length} future={f} from={[x(step), y(chances[2 * step])]} to={Math.min(x(n), x(step + Math.max(1.4, f.tools.length)))} y={y} calm={calm} />)}
