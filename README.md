@@ -100,7 +100,7 @@ Open a failed run from a real model and scroll to **Fix it, and prove it**. Writ
 
 > Read the diaries of Asha, Dev and Meera, all three, before you book anything.
 
-Press **Test this rule**. Rewind tries the agent with no new rule, with a placebo, and with your rule, all with the same luck. It says **it works** only if your rule beats both by more than luck. Otherwise it says **not proven**.
+Press **Test this rule**. Rewind tries the agent with no new rule, with a placebo, and with your rule, all with the same luck. It says **it works** only if your rule beats both by more than luck. Otherwise it says **not proven**. This takes about three minutes with Llama 3.
 
 Tick **Also try it on 24 whole new jobs** before you trust a rule. It takes longer, but a rule that saves one run can break others.
 
